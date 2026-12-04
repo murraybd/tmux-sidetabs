@@ -94,6 +94,7 @@ reverse-search, `C-n` completion, etc. are untouched.
 | `@sidetabs-mouse` | `off` | `on` to click a row to switch windows while the sidebar is focused (no global tmux `mouse` needed) |
 | `@sidetabs-icons` | `on` | `off` to hide the per-window command icon |
 | `@sidetabs-search-key` | `/` | Prefix key to open the fuzzy window-search popup (needs fzf; falls back to `choose-tree`) |
+| `@sidetabs-search-focus` | `sidebar` | Where a search pick lands: `sidebar` focuses the target window's sidebar (keep browsing with `C-j`/`C-k`); `pane` focuses its content pane |
 | `@sidetabs-uninstall-key` | (unset) | Prefix key to uninstall in-session |
 | `@sidetabs-summary` | `on` | `off` to hide the summary under the active window |
 | `@sidetabs-active-bg` | `#88c0d0` | Active-row background (nord8) |
