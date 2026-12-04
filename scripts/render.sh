@@ -801,6 +801,12 @@ if [ "$MOUSE_ON" = "on" ]; then
 fi
 
 RULE_WIDTH=""; RULE_LINE=""
+# Last frame drawn. An unchanged frame is not repainted: rewriting identical
+# rows every tick makes some terminals (Alacritty, at least) drop a mouse
+# selection that touches those rows. Width is part of the key so a resize
+# still forces a repaint. SIDETABS_REPAINT_ALWAYS=1 (tests) restores the
+# repaint-every-tick behaviour.
+LAST_FRAME=""
 
 # Main loop. Every iteration rebuilds and redraws; only the sleep differs:
 # visible sidebars tick fast (live timers, activity), hidden ones sleep
@@ -856,7 +862,11 @@ while true; do
     read_state
     VISIBLE=0; is_visible && VISIBLE=1
     build_lines
-    ( draw_lines ) 2>/dev/null
+    printf -v FRAME '%s\n' "$WIDTH" "${LINES[@]}"
+    if [ "$FRAME" != "$LAST_FRAME" ] || [ -n "${SIDETABS_REPAINT_ALWAYS:-}" ]; then
+        ( draw_lines ) 2>/dev/null
+        LAST_FRAME="$FRAME"
+    fi
     if [ "$VISIBLE" = "1" ]; then
         interruptible_sleep 0.5
     else
