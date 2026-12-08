@@ -702,6 +702,7 @@ cannot leak in:
 ./tests/render_eintr_smoke.sh    # a signal during a stalled frame write can't poison the render loop
 ./tests/render_wake_smoke.sh     # a wake held during a stalled draw still wakes a hidden sidebar
 ./tests/render_idle_smoke.sh     # an idle sidebar neither repaints nor rewrites options (keeps mouse selections)
+./tests/window_resize_width_smoke.sh  # a window resize leaves the sidebar width alone; a border drag still syncs
 ./tests/resurrect_smoke.sh       # tmux-resurrect pre/post hooks
 ./tests/resurrect_scrub_smoke.sh # post-save rewrite of the save file
 ./tests/timer_restore_smoke.sh   # re-seeding timers from the event log
