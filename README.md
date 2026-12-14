@@ -95,6 +95,7 @@ reverse-search, `C-n` completion, etc. are untouched.
 | `@sidetabs-skip-nav` | `on` | `off` to leave `C-j` / `C-k` untouched |
 | `@sidetabs-mouse` | `off` | `on` to click a row to switch windows while the sidebar is focused (no global tmux `mouse` needed) |
 | `@sidetabs-icons` | `on` | `off` to hide the per-window command icon |
+| `@sidetabs-flags-position` | `name` | Where the window flags (`*` current, `-` last, `Z` zoomed) go: `name` puts them after the name, where a long name can cut them off; `index` puts them right after the number (` 0* › name`), where they are never cut |
 | `@sidetabs-search-key` | `/` | Prefix key to open the fuzzy window-search popup (needs fzf; falls back to `choose-tree`) |
 | `@sidetabs-search-focus` | `sidebar` | Where a search pick lands: `sidebar` focuses the target window's sidebar (keep browsing with `C-j`/`C-k`); `pane` focuses its content pane |
 | `@sidetabs-uninstall-key` | (unset) | Prefix key to uninstall in-session |
@@ -712,6 +713,7 @@ cannot leak in:
 ./tests/render_idle_smoke.sh     # an idle sidebar neither repaints nor rewrites its rowmap, and does not echo keys
 ./tests/window_resize_width_smoke.sh  # a window resize leaves the sidebar width alone; a border drag still syncs
 ./tests/search_focus_smoke.sh    # @sidetabs-search-focus: a pick lands in the sidebar or the last active pane
+./tests/flags_position_smoke.sh  # @sidetabs-flags-position: window flags after the name or after the number
 ./tests/resurrect_smoke.sh       # tmux-resurrect pre/post hooks
 ./tests/resurrect_scrub_smoke.sh # post-save rewrite of the save file
 ./tests/timer_restore_smoke.sh   # re-seeding timers from the event log
